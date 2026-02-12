@@ -1,0 +1,25 @@
+{% extends "antiques/base.html" %}
+
+{% block title %}Про сайт - Антикваріат{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Про сайт</h2>
+    <p>
+<a href="{% url 'exhibit_index' %}" class="btn btn-secondary">На головну</a>
+    </p>
+
+    <div class="card p-4 shadow-sm">
+        <h4>Інформаційна система "Антикваріат"</h4>
+        <p>
+            Цей проєкт створений для обліку антикварних експонатів та роботи з колекціонерами.
+            Він демонструє використання архітектурного шаблону MVT (Model-View-Template)
+            у Django як аналог ASP.NET MVC.
+        </p>
+        <p>
+            <strong>Автор:</strong> Костриця Тимофій<br>
+            <strong>Версія:</strong> 1.0.0
+        </p>
+    </div>
+</div>
+{% endblock %}

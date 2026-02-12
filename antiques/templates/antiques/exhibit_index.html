@@ -1,0 +1,30 @@
+{% extends "antiques/base.html" %}
+{% block content %}
+<h2>Керування колекцією</h2>
+<p><a href="{% url 'exhibit_create' %}" class="btn btn-primary">Додати новий експонат</a></p>
+
+<table class="table table-hover mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Назва</th>
+            <th>Рік</th>
+            <th>Вартість</th>
+            <th>Колекціонер</th> <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in exhibits %}
+        <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.origin_year }}</td>
+            <td>{{ item.estimated_value }} грн</td>
+            <td><span class="badge bg-info text-dark">{{ item.collector.name }}</span></td>
+            <td>
+                <a href="{% url 'exhibit_edit' item.pk %}" class="btn btn-sm btn-outline-warning">Редагувати</a>
+                <a href="{% url 'exhibit_delete' item.pk %}" class="btn btn-sm btn-outline-danger">Видалити</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

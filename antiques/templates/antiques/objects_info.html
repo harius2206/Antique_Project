@@ -1,0 +1,25 @@
+{% extends "antiques/base.html" %}
+
+{% block title %}Список експонатів{% endblock %}
+
+{% block content %}
+<h2>Колекція антикваріату</h2>
+
+{% for item in objects %}
+    <div class="row border-bottom mb-3 pb-3">
+        <div class="col-12">
+            <h3><strong>{{ item.title }}</strong></h3>
+            <p class="lead">Рік походження: {{ item.origin_year }}</p>
+            <p class="lead">Оціночна вартість: {{ item.estimated_value }} грн</p>
+            <p class="lead">Колекціонер: {{ item.collector.name }}</p>
+
+            {% if item.description %}
+                <strong class="lead">Опис:</strong>
+                {% include "antiques/_descriptive_block.html" with text=item.description %}
+            {% endif %}
+        </div>
+    </div>
+{% empty %}
+    <p>Експонатів поки немає.</p>
+{% endfor %}
+{% endblock %}
